@@ -11,7 +11,7 @@
       "files": [
         { "path": "src/styles/tokens.css", "type": "registry:file", "target": "src/styles/tokens.css" },
         { "path": "src/styles/globals.css", "type": "registry:file", "target": "src/styles/globals.css" },
-        { "path": "tailwind.preset.cjs", "type": "registry:file", "target": "tailwind.preset.cjs" },
+        { "path": "tailwind.preset.cjs", "type": "registry:file", "target": "~/tailwind.preset.cjs" },
         { "path": "src/lib/theme.ts", "type": "registry:lib" }
       ]
     },
@@ -20,7 +20,7 @@
       "type": "registry:lib",
       "title": "Utils",
       "description": "cn() class merger that knows the Agentdeck type scale.",
-      "dependencies": ["clsx", "tailwind-merge"],
+      "dependencies": ["clsx", "tailwind-merge@^2.5.4"],
       "files": [{ "path": "src/lib/utils.ts", "type": "registry:lib" }]
     },
     {

@@ -5,7 +5,7 @@
   "description": "cn() class merger that knows the Agentdeck type scale.",
   "dependencies": [
     "clsx",
-    "tailwind-merge"
+    "tailwind-merge@^2.5.4"
   ],
   "files": [
     {

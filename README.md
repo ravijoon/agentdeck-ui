@@ -34,6 +34,8 @@ Available items: `theme`, `utils`, `button`, `badge`, `input`, `controls`, `avat
 
 Note: the theme uses a Tailwind CSS v3 preset (`tailwind.preset.cjs`). Add it to the `presets` array in your Tailwind config.
 
+The CLI does not copy the Geist font files. Copy `public/fonts` from this repository into your `public` folder.
+
 ## Run the docs locally
 
 ```bash
