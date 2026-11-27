@@ -1,6 +1,6 @@
 # Agentdeck UI
 
-Free, open source base components from the [Agentdeck](https://agentdeck-website.pages.dev) UI kit. React + Tailwind CSS + Radix, written the shadcn/ui way: you copy the source into your app and own it. Every design token has a light and a dark value.
+Free, open source base components from the [Agentdeck](https://agentdeck.shop) UI kit. React + Tailwind CSS + Radix, written the shadcn/ui way: you copy the source into your app and own it. Every design token has a light and a dark value.
 
 ![Agentdeck UI components](.github/preview-light.png)
 
@@ -64,7 +64,7 @@ npm run build    # type-check and production build
 
 ## Free vs. full kit
 
-This repository holds the general-purpose base components. The [full Agentdeck kit](https://agentdeck-website.pages.dev) adds the AI and agent components (run status, traces, tool calls, approvals, evals, chat), charts, app shell and command palette, 130+ desktop, tablet and mobile screens, five industry packs and the Figma file.
+This repository holds the general-purpose base components. The [full Agentdeck kit](https://agentdeck.shop) adds the AI and agent components (run status, traces, tool calls, approvals, evals, chat), charts, app shell and command palette, 130+ desktop, tablet and mobile screens, five industry packs and the Figma file.
 
 ## License
 

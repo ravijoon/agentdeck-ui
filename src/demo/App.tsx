@@ -8,7 +8,7 @@ import {
 } from '@/index';
 
 const SECTIONS = ['Buttons', 'Badges', 'Inputs', 'Controls', 'Avatars', 'Cards', 'Tabs', 'Table', 'Feedback', 'Overlays'] as const;
-const FULL_KIT_URL = 'https://agentdeck-website.pages.dev';
+const FULL_KIT_URL = 'https://agentdeck.shop';
 
 function Section({ id, title, desc, children }: { id: string; title: string; desc: string; children: React.ReactNode }) {
   return (
