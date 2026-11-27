@@ -2,6 +2,10 @@
 
 Free, open source base components from the [Agentdeck](https://agentdeck.shop) UI kit. React + Tailwind CSS + Radix, written the shadcn/ui way: you copy the source into your app and own it. Every design token has a light and a dark value.
 
+[![A run trace screen from the full Agentdeck kit. See it at agentdeck.shop](docs/full-kit-banner.jpg)](https://agentdeck.shop)
+
+The screen above is from the paid [Agentdeck kit](https://agentdeck.shop). The components below are free and in this repository.
+
 ![Agentdeck UI components](.github/preview-light.png)
 
 ## Components
