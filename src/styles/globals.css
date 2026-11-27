@@ -1,0 +1,19 @@
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face { font-family: 'Geist'; src: url('/fonts/Geist-Variable.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/GeistMono-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+@layer base {
+  * { border-color: var(--border-default); }
+  html { color-scheme: light; }
+  html[data-theme='dark'] { color-scheme: dark; }
+  body { background: var(--bg-canvas); color: var(--text-primary); font-feature-settings: 'ss01', 'tnum'; }
+  :focus-visible { outline: none; box-shadow: var(--ring-focus); }
+}
+@layer utilities {
+  .tabular { font-variant-numeric: tabular-nums; }
+}
