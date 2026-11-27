@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "title": "Input",
+  "description": "Input with leading and trailing slots, Textarea, Select and a Field wrapper with label, helper and error text.",
+  "registryDependencies": [
+    "ravijoon/agentdeck-ui/theme",
+    "ravijoon/agentdeck-ui/utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/input.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nconst field =\n  'w-full rounded-md border border-line-default bg-surface-default text-body-md text-fg-primary placeholder:text-fg-tertiary transition-shadow hover:border-line-strong focus-visible:border-line-focus focus-visible:shadow-focus disabled:cursor-not-allowed disabled:bg-surface-sunken disabled:text-fg-disabled aria-[invalid=true]:border-danger-default aria-[invalid=true]:focus-visible:shadow-focus-danger';\n\nexport interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {\n  leading?: React.ReactNode;\n  trailing?: React.ReactNode;\n  inputSize?: 'sm' | 'md' | 'lg';\n}\n\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(({ className, leading, trailing, inputSize = 'md', ...props }, ref) => {\n  const h = inputSize === 'sm' ? 'h-control-sm' : inputSize === 'lg' ? 'h-control-lg' : 'h-control-md';\n  if (!leading && !trailing) return <input ref={ref} className={cn(field, h, 'px-3', className)} {...props} />;\n  return (\n    <div className={cn('relative flex items-center', className)}>\n      {leading && <span className=\"pointer-events-none absolute left-3 text-fg-tertiary [&_svg]:size-4\">{leading}</span>}\n      <input ref={ref} className={cn(field, h, leading ? 'pl-9' : 'pl-3', trailing ? 'pr-9' : 'pr-3')} {...props} />\n      {trailing && <span className=\"absolute right-2 text-fg-tertiary [&_svg]:size-4\">{trailing}</span>}\n    </div>\n  );\n});\nInput.displayName = 'Input';\n\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(({ className, ...p }, ref) => (\n  <textarea ref={ref} className={cn(field, 'min-h-24 px-3 py-2', className)} {...p} />\n));\nTextarea.displayName = 'Textarea';\n\nexport const Select = React.forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<HTMLSelectElement>>(({ className, children, ...p }, ref) => (\n  <select ref={ref} className={cn(field, 'h-control-md appearance-none bg-[length:16px] bg-[right_10px_center] bg-no-repeat pl-3 pr-9', className)}\n    style={{ backgroundImage: \"url(\\\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E\\\")\" }} {...p}>\n    {children}\n  </select>\n));\nSelect.displayName = 'Select';\n\nexport function Field({ label, helper, error, children, htmlFor }: { label: string; helper?: string; error?: string; children: React.ReactNode; htmlFor?: string }) {\n  return (\n    <div className=\"flex flex-col gap-1.5\">\n      <label htmlFor={htmlFor} className=\"text-label-sm text-fg-primary\">{label}</label>\n      {children}\n      {(error || helper) && <p className={cn('text-caption', error ? 'text-danger-text' : 'text-fg-tertiary')}>{error || helper}</p>}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

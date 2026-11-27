@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "Badge with tone, look, size and status dot options, plus the badgeVariants class helper.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "ravijoon/agentdeck-ui/theme",
+    "ravijoon/agentdeck-ui/utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/badge.tsx",
+      "content": "import * as React from 'react';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nconst tone = {\n  neutral: 'bg-surface-sunken text-fg-secondary border-line-default',\n  accent: 'bg-accent-subtle text-accent-text border-accent-border',\n  success: 'bg-success-subtle text-success-text border-success-border',\n  warning: 'bg-warning-subtle text-warning-text border-warning-border',\n  danger: 'bg-danger-subtle text-danger-text border-danger-border',\n  info: 'bg-info-subtle text-info-text border-info-border',\n} as const;\n\nexport const badgeVariants = cva('inline-flex items-center gap-1.5 rounded-full border font-medium whitespace-nowrap', {\n  variants: {\n    tone,\n    look: { subtle: '', outline: 'bg-transparent', solid: 'border-transparent text-fg-on-accent' },\n    size: { sm: 'h-5 px-2 text-label-sm', md: 'h-6 px-2.5 text-label-sm' },\n  },\n  compoundVariants: [\n    { look: 'solid', tone: 'neutral', className: 'bg-surface-inverse text-fg-inverse' },\n    { look: 'solid', tone: 'accent', className: 'bg-accent-default' },\n    { look: 'solid', tone: 'success', className: 'bg-success-default' },\n    { look: 'solid', tone: 'warning', className: 'bg-warning-default' },\n    { look: 'solid', tone: 'danger', className: 'bg-danger-default' },\n    { look: 'solid', tone: 'info', className: 'bg-info-default' },\n  ],\n  defaultVariants: { tone: 'neutral', look: 'subtle', size: 'sm' },\n});\n\nexport interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {\n  dot?: boolean;\n}\n\nexport function Badge({ className, tone, look, size, dot, children, ...props }: BadgeProps) {\n  return (\n    <span className={cn(badgeVariants({ tone, look, size }), className)} {...props}>\n      {dot && <span className=\"size-1.5 rounded-full bg-current\" aria-hidden />}\n      {children}\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

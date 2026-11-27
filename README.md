@@ -20,6 +20,20 @@ Free, open source base components from the [Agentdeck](https://agentdeck.shop) U
 
 Plus `tokens.css` (every token as a CSS variable), a Tailwind preset that maps the tokens to utilities, the Geist fonts and a `setTheme()` helper.
 
+## Install with the shadcn CLI
+
+This repository is a shadcn registry. Add a component to your project with one command:
+
+```bash
+npx shadcn@latest add ravijoon/agentdeck-ui/button
+```
+
+The CLI also installs the theme and utils items that the component needs.
+
+Available items: `theme`, `utils`, `button`, `badge`, `input`, `controls`, `avatar`, `card`, `tabs`, `table`, `overlay`.
+
+Note: the theme uses a Tailwind CSS v3 preset (`tailwind.preset.cjs`). Add it to the `presets` array in your Tailwind config.
+
 ## Run the docs locally
 
 ```bash

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Button and IconButton with variants and sizes, plus the buttonVariants class helper.",
+  "dependencies": [
+    "@radix-ui/react-slot",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "ravijoon/agentdeck-ui/theme",
+    "ravijoon/agentdeck-ui/utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/button.tsx",
+      "content": "import * as React from 'react';\nimport { Slot } from '@radix-ui/react-slot';\nimport { cva, type VariantProps } from 'class-variance-authority';\nimport { cn } from '@/lib/utils';\n\nexport const buttonVariants = cva(\n  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',\n  {\n    variants: {\n      variant: {\n        primary: 'bg-accent-default text-fg-on-accent hover:bg-accent-hover active:bg-accent-pressed shadow-1',\n        secondary: 'border border-line-default bg-surface-default text-fg-primary hover:bg-surface-hover active:bg-surface-pressed shadow-1',\n        ghost: 'text-fg-primary hover:bg-surface-hover active:bg-surface-pressed',\n        subtle: 'bg-accent-subtle text-accent-text hover:bg-surface-selected',\n        danger: 'bg-danger-default text-fg-on-accent hover:bg-danger-hover',\n        link: 'text-fg-link underline-offset-4 hover:underline px-0 h-auto',\n      },\n      size: {\n        sm: 'h-control-sm px-2.5 text-label-sm',\n        md: 'h-control-md px-3.5 text-label-md',\n        lg: 'h-control-lg px-4 text-label-md',\n      },\n    },\n    defaultVariants: { variant: 'secondary', size: 'md' },\n  },\n);\n\nexport interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {\n  asChild?: boolean;\n}\n\nexport const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, asChild, ...props }, ref) => {\n  const Comp = asChild ? Slot : 'button';\n  return <Comp ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...props} />;\n});\nButton.displayName = 'Button';\n\nexport const IconButton = React.forwardRef<HTMLButtonElement, ButtonProps & { label: string }>(\n  ({ className, size = 'md', variant = 'ghost', label, ...props }, ref) => (\n    <Button\n      ref={ref}\n      aria-label={label}\n      variant={variant}\n      size={size}\n      className={cn('px-0', size === 'sm' ? 'w-control-sm' : size === 'lg' ? 'w-control-lg' : 'w-control-md', className)}\n      {...props}\n    />\n  ),\n);\nIconButton.displayName = 'IconButton';\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "utils",
+  "title": "Utils",
+  "description": "cn() class merger that knows the Agentdeck type scale.",
+  "dependencies": [
+    "clsx",
+    "tailwind-merge"
+  ],
+  "files": [
+    {
+      "path": "src/lib/utils.ts",
+      "content": "import { clsx, type ClassValue } from 'clsx';\nimport { extendTailwindMerge } from 'tailwind-merge';\n\n/** Keep in sync with fontSize in tailwind.preset.cjs. */\nexport const TYPE_SCALE = ['display', 'h1', 'h2', 'h3', 'h4', 'h5', 'body-lg', 'body-md', 'body-sm', 'caption', 'label-md', 'label-sm', 'overline', 'code', 'numeric'];\n// Teach tailwind-merge the Agentdeck type scale, so `text-label-sm` and `text-fg-secondary` are not treated as conflicting colors.\nconst twMerge = extendTailwindMerge({ extend: { classGroups: { 'font-size': [{ text: TYPE_SCALE }] } } });\n\n/** Merge Tailwind classes with conflict resolution (shadcn convention). */\nexport function cn(...inputs: ClassValue[]) {\n  return twMerge(clsx(inputs));\n}\n\nexport const formatNumber = (n: number) => n.toLocaleString('en-US');\nexport const formatCurrency = (n: number, digits = 2) =>\n  n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits });\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

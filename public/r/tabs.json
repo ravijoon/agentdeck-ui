@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "Tabs with underline and pill lists, tab counts, and a SegmentedControl.",
+  "dependencies": [
+    "@radix-ui/react-tabs"
+  ],
+  "registryDependencies": [
+    "ravijoon/agentdeck-ui/theme",
+    "ravijoon/agentdeck-ui/utils"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tabs.tsx",
+      "content": "import * as React from 'react';\nimport * as TabsPrimitive from '@radix-ui/react-tabs';\nimport { cn } from '@/lib/utils';\n\nexport const Tabs = TabsPrimitive.Root;\nexport const TabsList = React.forwardRef<React.ElementRef<typeof TabsPrimitive.List>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> & { look?: 'underline' | 'pill' }>(\n  ({ className, look = 'underline', ...p }, ref) => (\n    <TabsPrimitive.List ref={ref} data-look={look}\n      className={cn('group flex items-center gap-1', look === 'underline' ? 'border-b border-line-subtle' : 'w-fit rounded-md bg-surface-sunken p-0.5', className)} {...p} />\n  ),\n);\nTabsList.displayName = 'TabsList';\nexport const TabsTrigger = React.forwardRef<React.ElementRef<typeof TabsPrimitive.Trigger>, React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & { count?: number }>(\n  ({ className, count, children, ...p }, ref) => (\n    <TabsPrimitive.Trigger ref={ref}\n      className={cn('inline-flex h-control-md items-center gap-2 px-3 text-label-md text-fg-secondary transition-colors hover:text-fg-primary disabled:opacity-50',\n        'group-data-[look=underline]:-mb-px group-data-[look=underline]:border-b-2 group-data-[look=underline]:border-transparent group-data-[look=underline]:data-[state=active]:border-accent-default data-[state=active]:text-fg-primary',\n        'group-data-[look=pill]:h-control-sm group-data-[look=pill]:rounded-sm group-data-[look=pill]:data-[state=active]:bg-surface-default group-data-[look=pill]:data-[state=active]:shadow-1', className)} {...p}>\n      {children}\n      {count != null && <span className=\"rounded-full bg-surface-sunken px-1.5 font-mono text-caption text-fg-secondary\">{count}</span>}\n    </TabsPrimitive.Trigger>\n  ),\n);\nTabsTrigger.displayName = 'TabsTrigger';\nexport const TabsContent = TabsPrimitive.Content;\n\nexport function SegmentedControl<T extends string>({ options, value, onChange }: { options: T[]; value: T; onChange: (v: T) => void }) {\n  return (\n    <div role=\"radiogroup\" className=\"inline-flex rounded-md bg-surface-sunken p-0.5\">\n      {options.map((o) => (\n        <button key={o} role=\"radio\" aria-checked={o === value} onClick={() => onChange(o)}\n          className={cn('h-control-sm rounded-sm px-3 text-label-sm text-fg-secondary', o === value && 'bg-surface-default text-fg-primary shadow-1')}>{o}</button>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
